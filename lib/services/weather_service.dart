@@ -11,7 +11,7 @@ class WeatherService {
  static const String _path = '/data/2.5/weather';
  /// Weather at a GPS position.
  Future<WeatherData> getWeatherByLocation(double latitude, double longitude) {
-   return _fetchWeather({'lat': 'latitude','lon':'longitude'});
+   return _fetchWeather({'lat': '$latitude', 'lon': '$longitude'});
  }
  /// Weather for a city name, e.g. "Busan" or "Hanoi,VN".
  Future<WeatherData> getWeatherByCity(String city) {

@@ -61,14 +61,6 @@ class _WeatherScreenState extends State<WeatherScreen> {
      if (mounted) setState(() => _isLoading = false);
    }
  }
- floatingActionButton: void FloatingActionButton(
- onPressed: () async {
-   final position = await LocationService().getCurrentPosition();
-   debugPrint('lat: ${position.latitude}, lon: ${position.longitude}');
- },
- child: const Icon(CupertinoIcons.location_fill),
-),
-
  Future<void> _openSearch() async {
    final String? city = await Navigator.push<String>(
      context,
@@ -80,6 +72,13 @@ class _WeatherScreenState extends State<WeatherScreen> {
  Widget build(BuildContext context) {
    final WeatherData w = _weather; // short name for the code below
    return Scaffold(
+     floatingActionButton: FloatingActionButton(
+       onPressed: () async {
+         final position = await _locationService.getCurrentPosition();
+         debugPrint('lat: ${position.latitude}, lon: ${position.longitude}');
+       },
+       child: const Icon(CupertinoIcons.location_fill),
+     ),
      extendBodyBehindAppBar: true,
      appBar: AppBar(
        backgroundColor: Colors.transparent,

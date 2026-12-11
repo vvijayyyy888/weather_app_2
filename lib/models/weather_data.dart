@@ -45,7 +45,42 @@ class WeatherData {
  final int timezoneOffset; // seconds from UTC, e.g. 32400 for Korea (+9h)
 
 
- // Step 4 adds:  factory WeatherData.fromJson(Map<String, dynamic> json)
+ /// Builds a [WeatherData] from an OpenWeather "Current weather" response.
+ factory WeatherData.fromJson(Map<String, dynamic> json) {
+   final condition =
+       (json['weather'] as List<dynamic>).first as Map<String, dynamic>;
+   final main = json['main'] as Map<String, dynamic>;
+   final wind = json['wind'] as Map<String, dynamic>;
+   final sys = json['sys'] as Map<String, dynamic>;
+
+   // The API sends times as seconds since 1970, in UTC.
+   DateTime toUtcTime(dynamic seconds) => DateTime.fromMillisecondsSinceEpoch(
+         (seconds as int) * 1000,
+         isUtc: true,
+       );
+
+   // JSON numbers can be int or double, so read them as `num` first.
+   return WeatherData(
+     city: json['name'] as String,
+     country: sys['country'] as String? ?? '',
+     conditionId: condition['id'] as int,
+     description: condition['description'] as String,
+     iconCode: condition['icon'] as String,
+     temperature: (main['temp'] as num).toDouble(),
+     feelsLike: (main['feels_like'] as num).toDouble(),
+     tempMin: (main['temp_min'] as num).toDouble(),
+     tempMax: (main['temp_max'] as num).toDouble(),
+     humidity: (main['humidity'] as num).toInt(),
+     pressure: (main['pressure'] as num).toInt(),
+     visibility: (json['visibility'] as num?)?.toInt() ?? 0,
+     windSpeed: (wind['speed'] as num).toDouble(),
+     windDeg: (wind['deg'] as num?)?.toInt() ?? 0,
+     sunrise: toUtcTime(sys['sunrise']),
+     sunset: toUtcTime(sys['sunset']),
+     updatedAt: toUtcTime(json['dt']),
+     timezoneOffset: json['timezone'] as int,
+   );
+ }
 
 
  /// Converts a UTC time to the clock time *in this city*
