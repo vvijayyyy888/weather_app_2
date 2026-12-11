@@ -72,13 +72,6 @@ class _WeatherScreenState extends State<WeatherScreen> {
  Widget build(BuildContext context) {
    final WeatherData w = _weather; // short name for the code below
    return Scaffold(
-     floatingActionButton: FloatingActionButton(
-       onPressed: () async {
-         final position = await _locationService.getCurrentPosition();
-         debugPrint('lat: ${position.latitude}, lon: ${position.longitude}');
-       },
-       child: const Icon(CupertinoIcons.location_fill),
-     ),
      extendBodyBehindAppBar: true,
      appBar: AppBar(
        backgroundColor: Colors.transparent,
